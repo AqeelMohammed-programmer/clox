@@ -9,6 +9,7 @@ target_sources(clox
   src/chunk.c
   src/main.c
   src/memory.c
+  src/debug.c
 )
 
 target_compile_options(clox PRIVATE -Wall -Wextra -Wpedantic)
