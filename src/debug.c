@@ -1,6 +1,5 @@
 #include "debug.h"
 #include "chunk.h"
-#include "common.h"
 #include <stdio.h>
 
 static int simple_instruction(const char *name, int offset) {
@@ -26,6 +25,13 @@ void diassemble_chunk(Chunk *chunk, const char *name) {
 
 int diassemble_instruction(Chunk *chunk, int offset) {
   printf("%04d ", offset);
+
+  if (offset > 0 &&
+          chunk->lines[offset] == chunk->lines[offset - 1]) {
+      printf("   | ");
+  } else {
+      printf("%4d ", chunk->lines[offset]);
+  }
 
   uint8_t instruction = chunk->code[offset];
 

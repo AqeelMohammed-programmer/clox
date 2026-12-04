@@ -1,8 +1,9 @@
 #ifndef clox_chunk_h
 #define clox_chunk_h
 
-#include "common.h"
 #include "value.h"
+#include <stddef.h>
+#include <stdint.h>
 
 typedef enum {
   OP_CONSTANT,
@@ -10,10 +11,10 @@ typedef enum {
 } OpCode;
 
 typedef struct {
-  int count;
-  int capacity;
+  size_t count;
+  size_t capacity;
   uint8_t *code;
-  int* lines;
+  int *lines;
   ValueArray constants;
 } Chunk;
 

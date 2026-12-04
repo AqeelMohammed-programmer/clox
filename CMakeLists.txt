@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 4.3.0)
 
 project(clox LANGUAGES C)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 add_executable(clox)
 
 target_sources(clox
@@ -11,6 +13,7 @@ target_sources(clox
   src/memory.c
   src/debug.c
   src/value.c
+  src/vm.c
 )
 
 target_compile_options(clox PRIVATE

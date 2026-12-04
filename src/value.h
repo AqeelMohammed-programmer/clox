@@ -1,11 +1,12 @@
 #ifndef clox_value_h
 #define clox_value_h
 
+#include <stddef.h>
 typedef double Value;
 
 typedef struct {
-  int count;
-  int capacity;
+  size_t count;
+  size_t capacity;
   Value *values;
 } ValueArray;
 
