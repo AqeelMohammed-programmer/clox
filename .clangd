@@ -1,0 +1,33 @@
+# clangd configuration.
+#
+# CMakeLists.txt sets CMAKE_EXPORT_COMPILE_COMMANDS=ON, so the flags used for
+# every source file are written to build/compile_commands.json. clangd only
+# searches parent directories for that file, so point it at the build directory
+# explicitly.
+CompileFlags:
+  CompilationDatabase: build
+
+  # Fallback flags for files not covered by the compilation database (for
+  # example, files opened before CMake has been configured). Keep these in sync
+  # with target_compile_options() in CMakeLists.txt.
+  #
+  # Debug-only sanitizer flags are intentionally omitted: they are already
+  # recorded in build/compile_commands.json when the project is configured with
+  # -DCMAKE_BUILD_TYPE=Debug.
+  Add:
+    - -std=gnu11
+    - -Wall
+    - -Wextra
+    - -Wpedantic
+    - -Wshadow
+    - -Wconversion
+    - -Wsign-conversion
+    - -Wstrict-prototypes
+    - -Wmissing-prototypes
+    - -Wold-style-definition
+    - -Wformat=2
+    - -Wundef
+    - -Wnull-dereference
+    - -Wdouble-promotion
+    - -Wimplicit-fallthrough
+    - -Wcast-qual

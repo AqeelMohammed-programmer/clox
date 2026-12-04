@@ -3,6 +3,8 @@ cmake_minimum_required(VERSION 4.3.0)
 project(clox LANGUAGES C)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_C_STANDARD 11)           # or 90, 99, 17, 23
+set(CMAKE_C_STANDARD_REQUIRED ON)  # fail instead of using an older standard
 
 add_executable(clox)
 
